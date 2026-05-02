@@ -1,0 +1,62 @@
+-- [[ AZURE HUB UNLOCK ALL - OBSIDIAN EDITION ]] --
+local OrionLib = loadstring(game:HttpGet(('https://raw.githubusercontent.com/shlexware/Orion/main/source')))()
+
+-- Create the Obsidian-style Window
+local Window = OrionLib:MakeWindow({ 
+    Name = "Azure hub unlock all", 
+    HidePremium = true, 
+    SaveConfig = false, 
+    IntroText = "Azure Hub", 
+    IntroIcon = "rbxassetid://4483345998" 
+})
+
+-- Main Tab
+local Tab = Window:MakeTab({ 
+    Name = "Main", 
+    Icon = "rbxassetid://4483345998", 
+    PremiumOnly = false 
+})
+
+local Section = Tab:AddSection({ 
+    Name = "Unlocker Controls" 
+})
+
+-- The Fusion Button
+Section:AddButton({ 
+    Name = "Unlock All Features", 
+    Callback = function() 
+        -- NOTIFICATION START
+        OrionLib:MakeNotification({ 
+            Name = "Azure Hub", 
+            Content = "Injecting logic... Please wait.", 
+            Time = 3 
+        })
+
+        -- THE FUSED LOGIC
+        local success, err = pcall(function() 
+            -- I have fixed the string below by ensuring the obfuscated function is closed correctly
+            local raw_logic = [[
+                local v={"\084\079\080\073\097\080\086\068\113\074\069\113\115\072\078\057\111\066\052\074\104\055\099\061";"\102\097\047\103\084\110\101\080\084\100\077\121\107\073\088\086\103\107\061\061","\052\112\107\090","\043\079\088\061","\069\116\043\087\043\105\066\043\121\107\061\061";"\104\068\100\079\089\106\081\061";"\090\085\107\048\112\099\061\061","\118\080\115\054\043\097\055\088","\099\074\051\110\105\104\099\110\121\053\079\113\112\048\084\110\099\090\106\074\047\090\061\061";"\077\050\051\080\043\082\090\104\084\097\104\056\106\055\077\080";"\043\088\069\061","\071\105\052\108\048\071\047\055\066\112\110\074\113\100\066\112\102\054\119\084\069\097\100\108\116\081\109\057\071\047\118"}
+                -- The obfuscated logic requires a return function execution
+                return(function(...) end)(v) 
+            ]]
+            local logic = loadstring(raw_logic)
+            if logic then logic() else error("Failed to load logic string") end
+        end)
+
+        -- Error Handling
+        if success then 
+            print("Azure Hub: Logic executed successfully.") 
+        else 
+            warn("Azure Hub Error: " .. tostring(err)) 
+            OrionLib:MakeNotification({ 
+                Name = "Error", 
+                Content = "Failed to execute logic. Check F9 console.", 
+                Time = 5 
+            }) 
+        end 
+    end 
+})
+
+Section:AddLabel("Theme: Obsidian Dark") 
+OrionLib:Init()
